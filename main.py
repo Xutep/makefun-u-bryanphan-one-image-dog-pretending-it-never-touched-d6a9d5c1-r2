@@ -140,6 +140,11 @@ def draw_sofa():
     line([(206, 387), (481, 387)], teal_hi, 3)
     line([(535, 387), (810, 387)], teal_hi, 3)
 
+    # Subtle upholstery tufting on the backrest.
+    for x, y in ((255, 425), (405, 425), (595, 425), (755, 425)):
+        ellipse(x, y, 5, 5, (31, 92, 96))
+        ellipse(x-1, y-1, 2, 2, (91, 164, 153))
+
     # Distinct rolled arms and front rail.
     shape([(118, 451), (145, 411), (205, 411), (220, 455),
            (218, 657), (130, 657)], (43, 119, 120), 7)
@@ -153,6 +158,11 @@ def draw_sofa():
     shape([(218, 520), (503, 520), (507, 623), (211, 623)],
           (50, 133, 132), 5)
     line([(243, 539), (480, 539)], teal_hi, 3)
+
+    # Small tufting buttons on the intact left seat cushion.
+    for x, y in ((263, 574), (355, 574), (451, 574)):
+        ellipse(x, y, 5, 5, (31, 92, 96))
+        ellipse(x-1, y-1, 2, 2, (99, 170, 155))
 
     # Right cushion with a large, visible jagged tear beside the dog.
     shape([(520, 520), (800, 520), (804, 620), (520, 623)],
@@ -274,6 +284,10 @@ def draw_dog():
     ellipse(500, 415, 97, 65, cream)
     ellipse(462, 425, 43, 32, (255, 247, 224))
     ellipse(538, 425, 43, 32, (255, 247, 224))
+
+    # Soft rosy blush on both cheeks.
+    ellipse(391, 414, 21, 10, (231, 151, 135))
+    ellipse(609, 414, 21, 10, (231, 151, 135))
 
     # Sideways-up eyes, shifted away from the torn cushion.
     for x, pupil_x in ((439, 418), (561, 540)):
