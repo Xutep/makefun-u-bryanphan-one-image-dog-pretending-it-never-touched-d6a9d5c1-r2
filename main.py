@@ -46,7 +46,8 @@ def rect(x0, y0, x1, y1, color):
 def polygon(points, color):
     pts = [(s(x), s(y)) for x, y in points]
     raw = bytes(color)
-    ymin, ymax = max(0, min(y for x, y in pts)), min(CH - 1, max(y for x, y in pts))
+    ymin = max(0, min(y for x, y in pts))
+    ymax = min(CH - 1, max(y for x, y in pts))
     for y in range(ymin, ymax + 1):
         xs = []
         for i, (x1, y1) in enumerate(pts):
@@ -85,7 +86,6 @@ def shape(points, fill, width=5):
 
 
 def puff(x, y, r, color=FLUFF):
-    # Overlapping lobes make irregular, cloud-like cushion stuffing.
     ellipse(x-r*.58, y+r*.10, r*.52, r*.40, color)
     ellipse(x-r*.30, y-r*.18, r*.49, r*.52, color)
     ellipse(x+r*.12, y-r*.28, r*.47, r*.55, color)
@@ -106,10 +106,8 @@ def draw_background():
     for x in (110, 340, 590, 830):
         line([(x, 784), (x-28, 1024)], (163, 98, 57), 2)
 
-    # Soft sofa shadow on the floor.
+    # Soft shadow under the sofa, then a rust-and-cream oval rug.
     ellipse(514, 724, 420, 28, (158, 102, 62))
-
-    # Warm oval rug over the floor.
     ellipse(514, 880, 410, 132, (133, 75, 53))
     ellipse(514, 872, 400, 122, (194, 112, 73))
     ellipse(514, 872, 373, 104, (242, 218, 174))
@@ -123,7 +121,6 @@ def draw_background():
     polygon([(140, 229), (184, 157), (224, 215), (255, 171), (286, 237)],
             (81, 135, 105))
     ellipse(248, 137, 18, 18, (247, 208, 118))
-
 
 
 def draw_sofa():
@@ -152,29 +149,27 @@ def draw_sofa():
     ellipse(859, 455, 46, 46, (54, 135, 135))
     shape([(174, 620), (846, 620), (861, 682), (158, 682)], (31, 92, 96), 6)
 
-    # Left seat cushion intact.
+    # Two sofa-coloured seat cushions; left cushion is intact.
     shape([(218, 520), (503, 520), (507, 623), (211, 623)],
           (50, 133, 132), 5)
     line([(243, 539), (480, 539)], teal_hi, 3)
 
-    # Right seat cushion and large, visible tear toward its outer edge.
+    # Right cushion with a large, visible jagged tear beside the dog.
     shape([(520, 520), (800, 520), (804, 620), (520, 623)],
           (44, 120, 121), 5)
     line([(548, 540), (765, 540)], teal_hi, 3)
-
-    # Jagged dark opening sits beside the dog.
     shape([(692, 558), (714, 535), (733, 552), (752, 526),
            (771, 550), (795, 539), (786, 565), (804, 583),
            (780, 592), (765, 578), (746, 602), (728, 582),
            (708, 596), (697, 577)], (67, 40, 34), 5)
 
-    # A large cloud of stuffing bursts up and out from the rip.
+    # Stuffing bursts out of the rip.
     puff(740, 531, 44)
     puff(775, 515, 34)
     puff(708, 519, 29)
     puff(797, 548, 27)
 
-    # Torn teal flap hangs below the hole.
+    # Torn teal flap hangs below the opening.
     shape([(711, 583), (735, 596), (729, 625), (746, 657),
            (727, 674), (704, 644), (700, 612)], (47, 126, 126), 5)
 
@@ -185,8 +180,10 @@ def draw_sofa():
         line([a, b], (238, 226, 194), 2)
 
 
-
 def draw_fluff():
+    # Soft contact shadow beneath the dog, layered under the dog itself.
+    ellipse(507, 813, 184, 36, (155, 104, 69))
+
     # Large mounds at the front corners and alongside both paws.
     piles = [
         (147, 689, 62), (202, 710, 52), (258, 685, 42),
@@ -194,21 +191,28 @@ def draw_fluff():
         (321, 739, 36), (686, 744, 38), (410, 774, 31),
         (618, 777, 34), (83, 915, 60), (156, 947, 48),
         (932, 906, 58), (865, 954, 44),
-        # Airborne tufts at several heights across the room.
+        # Airborne puffs at several heights.
         (103, 369, 29), (200, 304, 37), (379, 317, 26),
         (514, 270, 33), (766, 306, 38), (902, 354, 31),
         (91, 522, 38), (286, 474, 30), (821, 470, 34),
         (942, 565, 41), (357, 584, 26), (737, 611, 29),
         (284, 818, 27), (745, 832, 30),
+        # Extra little tufts drifting through the air.
+        (324, 226, 21), (604, 209, 25), (873, 264, 23),
+        (132, 287, 20), (451, 385, 22), (851, 406, 24),
+        (247, 548, 20), (891, 686, 25),
     ]
     for x, y, r in piles:
         puff(x, y, r)
 
-    # A few feather-like wisps add motion without obscuring the face.
-    for x, y, direction in [(266,365,-1), (756,376,1), (176,570,1),
-                            (865,610,-1), (338,449,1), (730,282,-1)]:
-        line(bezier((x,y), (x+direction*10,y-14),
-                    (x+direction*23,y+10), (x+direction*34,y-4)),
+    # Feather-like wisps suggest the stuffing is still settling.
+    for x, y, direction in [
+        (266, 365, -1), (756, 376, 1), (176, 570, 1),
+        (865, 610, -1), (338, 449, 1), (730, 282, -1),
+        (419, 250, 1), (633, 331, -1), (949, 432, 1),
+    ]:
+        line(bezier((x, y), (x+direction*10, y-14),
+                    (x+direction*23, y+10), (x+direction*34, y-4)),
              (230, 218, 188), 3)
 
 
@@ -218,11 +222,11 @@ def draw_dog():
     dark_gold = (167, 91, 40)
     cream = (255, 239, 205)
 
-    # Broad feathered tail curves out to the dog's right.
+    # Broad feathered tail curls out from behind the seated body.
     tail = bezier((648, 682), (730, 735), (817, 682), (790, 617), 32)
     line(tail, INK, 31)
     line(tail, gold, 23)
-    line(bezier((755,696),(792,690),(811,657),(795,632)), light, 5)
+    line(bezier((755, 696), (792, 690), (811, 657), (795, 632)), light, 5)
     ellipse(790, 617, 24, 19, light)
 
     # Seated body and prominent cream chest.
@@ -234,7 +238,7 @@ def draw_dog():
            (562, 754), (531, 777), (503, 757), (473, 770),
            (441, 739), (414, 685), (407, 605)], cream, 5)
 
-    # Legs and paws. The right paw rests over a scrap of teal upholstery.
+    # Legs and paws; one paw rests on a scrap of teal upholstery.
     shape([(413, 674), (468, 680), (468, 812), (448, 844),
            (402, 841), (386, 819)], gold, 5)
     shape([(530, 675), (582, 661), (611, 805), (600, 842),
@@ -247,7 +251,7 @@ def draw_dog():
            (603, 843), (580, 851)], (46, 124, 125), 4)
     line([(632, 830), (649, 837), (661, 831)], (28, 82, 85), 3)
 
-    # Long, low-hanging darker golden ears frame the cheeks.
+    # Long darker-golden ears hang beside the cheeks.
     shape([(380, 264), (341, 268), (307, 310), (301, 377),
            (314, 430), (347, 455), (381, 434), (399, 368),
            (399, 309)], dark_gold, 6)
@@ -256,10 +260,12 @@ def draw_dog():
            (601, 309)], dark_gold, 6)
     ellipse(344, 371, 24, 58, (190, 108, 51))
     ellipse(657, 371, 24, 58, (190, 108, 51))
-    line(bezier((353,314),(336,352),(338,403),(353,425)), (208,132,65), 3)
-    line(bezier((649,314),(666,352),(664,403),(649,425)), (208,132,65), 3)
+    line(bezier((353, 314), (336, 352), (338, 403), (353, 425)),
+         (208, 132, 65), 3)
+    line(bezier((649, 314), (666, 352), (664, 403), (649, 425)),
+         (208, 132, 65), 3)
 
-    # Large rounded head, cheek fur and cream muzzle.
+    # Broad rounded head, cheeks and cream muzzle.
     ellipse(500, 357, 166, 145, INK)
     ellipse(500, 350, 158, 137, gold)
     ellipse(500, 329, 130, 106, light)
@@ -269,26 +275,28 @@ def draw_dog():
     ellipse(462, 425, 43, 32, (255, 247, 224))
     ellipse(538, 425, 43, 32, (255, 247, 224))
 
-    # Sideways-up gaze, highlights and raised worried eyebrows.
+    # Sideways-up eyes, shifted away from the torn cushion.
     for x, pupil_x in ((439, 418), (561, 540)):
         ellipse(x, 346, 33, 38, INK)
         ellipse(x-2, 348, 26, 31, (255, 250, 229))
         ellipse(pupil_x, 337, 14, 20, (47, 43, 38))
         ellipse(pupil_x-5, 330, 7, 8, (255, 255, 247))
-    line(bezier((406,302),(416,282),(438,283),(454,298)), INK, 7)
-    line(bezier((546,298),(562,283),(584,282),(594,302)), INK, 7)
-    line(bezier((409,298),(422,288),(441,289),(450,298)), light, 3)
-    line(bezier((550,298),(565,289),(581,288),(591,298)), light, 3)
 
-    # Nose and tiny closed sheepish smile.
+    # Raised worried eyebrows.
+    line(bezier((406, 302), (416, 282), (438, 283), (454, 298)), INK, 7)
+    line(bezier((546, 298), (562, 283), (584, 282), (594, 302)), INK, 7)
+    line(bezier((409, 298), (422, 288), (441, 289), (450, 298)), light, 3)
+    line(bezier((550, 298), (565, 289), (581, 288), (591, 298)), light, 3)
+
+    # Black nose and tiny closed, sheepish smile.
     ellipse(500, 408, 30, 21, INK)
     ellipse(493, 401, 9, 4, (112, 80, 66))
-    line(bezier((500,426),(499,436),(492,441),(482,440)), INK, 3)
-    line(bezier((500,426),(501,436),(508,441),(518,439)), INK, 3)
-    line(bezier((482,440),(491,446),(496,442),(500,440)), INK, 3)
-    line(bezier((500,440),(506,445),(513,443),(518,439)), INK, 3)
+    line(bezier((500, 426), (499, 436), (492, 441), (482, 440)), INK, 3)
+    line(bezier((500, 426), (501, 436), (508, 441), (518, 439)), INK, 3)
+    line(bezier((482, 440), (491, 446), (496, 442), (500, 440)), INK, 3)
+    line(bezier((500, 440), (506, 445), (513, 443), (518, 439)), INK, 3)
 
-    # Fluff caught conspicuously on top of the head and on one ear.
+    # Stuffing caught on the crown, ear and paw.
     puff(496, 207, 22)
     puff(337, 336, 13)
     puff(601, 824, 12)
@@ -305,14 +313,13 @@ def downsample():
         for x in range(W):
             a = top + x * 6
             b = bottom + x * 6
-            out[dst + x*3] = (pixels[a] + pixels[a+3] +
-                              pixels[b] + pixels[b+3]) >> 2
-            out[dst + x*3+1] = (pixels[a+1] + pixels[a+4] +
-                                pixels[b+1] + pixels[b+4]) >> 2
-            out[dst + x*3+2] = (pixels[a+2] + pixels[a+5] +
-                                pixels[b+2] + pixels[b+5]) >> 2
+            o = dst + x * 3
+            out[o] = (pixels[a] + pixels[a+3] + pixels[b] + pixels[b+3]) >> 2
+            out[o+1] = (pixels[a+1] + pixels[a+4] +
+                        pixels[b+1] + pixels[b+4]) >> 2
+            out[o+2] = (pixels[a+2] + pixels[a+5] +
+                        pixels[b+2] + pixels[b+5]) >> 2
     return out
-
 
 
 def make_png(rgb):
